@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evergreen Guardian — Global Reforestation Data Demo</title>
+<style>
+:root{--bg:#071722;--panel:#102b35;--panel2:#0b222d;--green:#8af078;--cyan:#65ddff;--muted:#b8cece;--line:#2b5960}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#061522,#0b2b29);color:#f2fff8;font:16px/1.5 system-ui,Arial,sans-serif}.wrap{max-width:980px;width:92%;margin:auto}header{padding:24px 0;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.04em}.brand span{color:var(--green)}main{padding:38px 0 60px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:10px 0}.sub,.muted{color:var(--muted)}.eyebrow{color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.panel{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:700;margin:12px 0 6px}input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #47717a;background:#071d27;color:white;font:inherit}input[type=file]{padding:10px}button{border:0;border-radius:999px;background:var(--green);color:#092016;font-weight:850;padding:13px 20px;font:inherit;cursor:pointer;margin-top:16px}button:disabled{opacity:.5;cursor:not-allowed}.preview{display:none;margin-top:14px;max-width:100%;max-height:270px;border-radius:12px;border:1px solid var(--line)}.result{display:none;border:1px solid #438d68;background:#0d302b;border-radius:16px;padding:20px;margin-top:18px}.result h2{margin:0 0 8px}.pill{display:inline-block;border:1px solid #5aa67b;color:#baffae;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:800}.notice{font-size:.9rem;color:#c2d7d5;border-left:3px solid var(--cyan);padding:10px 14px;background:#0a202b;border-radius:0 10px 10px 0}.records{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#0a202b}.record b{color:var(--green)}footer{padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand"><span>✦</span> EVERGREEN GUARDIAN</div></header>
+<main class="wrap">
+<div class="eyebrow">Interactive concept demo</div>
+<h1>Global AI Reforestation Tracking</h1>
+<p class="sub">Upload a sample forest image, add project conditions, and see how a shared reforestation knowledge platform could organize observations and surface lessons from other regions.</p>
+<div class="panel">
+<h2>1. Add a project observation</h2>
+<div class="grid">
+<div>
+<label for="photo">Aerial map or forest image</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview" class="preview" alt="Selected project image preview">
+</div>
+<div>
+<label for="region">Project region</label>
+<select id="region"><option value="Brazil">Brazil</option><option value="Kenya">Kenya</option><option value="North America">North America</option><option value="Other">Other region</option></select>
+<label for="climate">Climate / site type</label>
+<select id="climate"><option value="Tropical">Tropical</option><option value="Dry / semi-arid">Dry / semi-arid</option><option value="Temperate">Temperate</option><option value="Other">Other / not sure</option></select>
+<label for="notes">What did the team observe?</label>
+<input id="notes" type="text" placeholder="Example: soil erosion near a slope">
+</div>
+</div>
+<button id="analyze">Run demo analysis</button>
+<div id="result" class="result" aria-live="polite"></div>
+<p class="notice"><b>Important:</b> This preview runs a sample demonstration in your browser. It does not send files to a server, access live satellite imagery, train an AI model, or publish data globally.</p>
+</div>
+<div class="panel">
+<h2>2. Shared knowledge examples</h2>
+<p class="muted">Example records that show how the platform could connect projects. These are illustrative—not verified scientific recommendations.</p>
+<div class="records">
+<div class="record"><b>Brazil · Tropical</b><br>Example observation: local native-plant combinations were reported to help stabilize eroding soil.</div>
+<div class="record"><b>Kenya · Dry / semi-arid</b><br>Example learning: review restoration projects with similar soil and rainfall before choosing locally suitable native species.</div>
+<div class="record"><b>North America · Temperate</b><br>Example learning: compare survival and growth observations across seasons and site conditions.</div>
+</div>
+</div>
+</main>
+<footer><div class="wrap">Evergreen Guardian · FLL Innovation Project · Demonstration prototype</div></footer>
+<script>
+const photo=document.getElementById('photo'), preview=document.getElementById('preview'), result=document.getElementById('result');
+photo.addEventListener('change',()=>{const file=photo.files&&photo.files[0];if(!file){preview.style.display='none';return;}if(!file.type.startsWith('image/')){alert('Please choose an image file.');photo.value='';return;}preview.src=URL.createObjectURL(file);preview.style.display='block';});
+document.getElementById('analyze').addEventListener('click',()=>{
+ const region=document.getElementById('region').value, climate=document.getElementById('climate').value, notes=document.getElementById('notes').value.trim(), file=photo.files&&photo.files[0];
+ const climateTip={
+  'Tropical':'Compare local native-species mixes, rainfall patterns, and erosion-control results from tropical projects.',
+  'Dry / semi-arid':'Compare drought-tolerant native restoration approaches and soil-moisture observations from dry regions.',
+  'Temperate':'Compare seasonal planting windows, native species, and survival rates from temperate projects.',
+  'Other':'Collect local climate, soil, and species information before comparing restoration approaches.'
+ };
+ const observation=notes||'No observation notes added.';
+ result.innerHTML='<span class="pill">DEMO RESULT · NOT REAL AI</span><h2>Project summary</h2><p><b>Region:</b> '+escapeHtml(region)+'<br><b>Climate:</b> '+escapeHtml(climate)+'<br><b>Image:</b> '+(file?escapeHtml(file.name):'No image uploaded')+'<br><b>Observation:</b> '+escapeHtml(observation)+'</p><h3>Example knowledge match</h3><p>'+climateTip[climate]+'</p><p><b>Suggested next step:</b> Have local restoration experts check soil, rainfall, native species, and project evidence before choosing a method.</p><p class="muted">In a real platform, secure cloud storage and an AI service would compare this project with verified satellite imagery, drone observations, and outcome data contributed by other teams.</p>';
+ result.style.display='block';
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
